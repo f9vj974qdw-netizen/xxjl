@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emotional Corridor</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:"Playfair Display", serif;
+    color:#fff;
+    background:
+    radial-gradient(circle at 50% 30%, rgba(104,69,55,0.45), transparent 60%),
+    radial-gradient(circle at 70% 60%, rgba(255,215,150,0.08), transparent 50%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 26px),
+    linear-gradient(135deg,#0f0a08,#1f1714,#120d0c);
+}
+
+/* 标题 */
+.title{text-align:center;padding:60px 20px;}
+.title h1{
+    font-size:42px;
+    letter-spacing:6px;
+    color:#f5e6c8;
+    text-shadow:0 0 20px rgba(255,220,150,0.6);
+}
+.title p{
+    font-family:"Source Han Serif SC", serif;
+    font-size:24px;
+    transform:skewX(-15deg);
+}
+
+/* 毛玻璃 */
+.glass{
+    backdrop-filter:blur(20px) saturate(160%);
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:20px;
+    box-shadow:
+        inset 0 0 10px rgba(255,255,255,0.06),
+        0 0 25px rgba(255,255,255,0.15),
+        0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* 模块 */
+.modules{width:80%;margin:20px auto;}
+.module{padding:20px;margin-bottom:15px;cursor:pointer;transition:.3s;}
+.module:hover{transform:translateY(-6px);}
+.row{display:flex;gap:15px;}
+.row .module{flex:1;}
+.module span{
+    display:block;
+    font-family:"Source Han Serif SC", serif;
+    transform:skewX(-15deg);
+    margin-top:10px;
+}
+
+/* icon */
+.icon{position:relative;width:40px;height:40px;}
+
+/* 购物袋 */
+.bag{border:2px solid #fff;border-radius:6px;}
+.bag .handle{
+    position:absolute;top:-8px;left:50%;
+    width:18px;height:10px;border:2px solid #fff;
+    border-bottom:none;border-radius:10px 10px 0 0;
+    transform:translateX(-50%);
+}
+
+/* 自行车 */
+.bike .wheel{
+    position:absolute;bottom:0;width:12px;height:12px;
+    border:2px solid #fff;border-radius:50%;
+}
+.bike .left{left:2px;}
+.bike .right{right:2px;}
+.bike .frame{
+    position:absolute;top:16px;left:8px;width:20px;height:2px;
+    background:#fff;transform:rotate(-20deg);
+}
+
+/* 星芒 */
+.star{
+    position:absolute;width:2px;height:16px;background:gold;
+    left:50%;top:50%;
+}
+.star::after{
+    content:"";position:absolute;width:16px;height:2px;
+    background:gold;left:-7px;top:7px;
+}
+.big{transform:translate(-50%,-50%) rotate(45deg);}
+.small{transform:translate(-20%,-20%) scale(.6) rotate(45deg);opacity:.7;}
+
+/* 包装盒 */
+.box{width:80%;margin:30px auto;cursor:pointer;}
+.box img{
+    width:100%;border-radius:20px;transition:.4s;
+}
+.box:hover img{
+    transform:scale(1.03) translateY(-8px);
+}
+
+/* 弹窗 */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+    z-index:999;
+}
+
+/* 抽奖舞台 */
+.stage{width:100%;height:100%;position:relative;}
+
+.particle{
+    position:absolute;width:6px;height:6px;
+    background:gold;border-radius:50%;
+}
+
+.core{
+    position:absolute;top:50%;left:50%;
+    width:120px;height:120px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle,#684537,#000);
+}
+
+/* 按钮 */
+.btn{
+    position:absolute;
+    bottom:80px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:12px 40px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    color:#fff;
+    background:#684537;
+}
+
+/* 结果 */
+.result{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    text-align:center;
+    transition:.5s;
+}
+.show{transform:translate(-50%,-50%) scale(1);}
+
+/* ⭐ 统一白色发光 */
+.result img{
+    width:220px;
+    filter: drop-shadow(0 0 12px rgba(255,255,255,0.6));
+}
+
+.result-btns button{
+    margin:5px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    color:#fff;
+    background:#684537;
+}
+
+/* 提示 */
+.popup{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) skewX(-15deg);
+    padding:30px 40px;
+    font-family:"Source Han Serif SC", serif;
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">
+    <h1>EMOTIONAL CORRIDOR</h1>
+    <p>心绪回廊</p>
+</div>
+
+<div class="modules">
+    <div class="module glass" onclick="showPopup()">
+        <div class="icon bag"><div class="handle"></div></div>
+        <span>自取</span>
+    </div>
+
+    <div class="row">
+        <div class="module glass" onclick="showPopup()">
+            <div class="icon bike">
+                <div class="wheel left"></div>
+                <div class="wheel right"></div>
+                <div class="frame"></div>
+            </div>
+            <span>门店配送</span>
+        </div>
+
+        <div class="module glass" onclick="showPopup()">
+            <div class="icon">
+                <div class="star big"></div>
+                <div class="star small"></div>
+            </div>
+            <span>新品发布</span>
+        </div>
+    </div>
+</div>
+
+<div class="box" onclick="openModal()">
+    <img src="box.png">
+</div>
+
+<div class="modal" id="modal">
+    <div class="stage" id="stage">
+        <div class="core"></div>
+        <button class="btn glass" onclick="draw()">SUMMON</button>
+
+        <div class="result" id="result">
+            <img id="resultImg">
+            <div class="result-btns">
+                <button class="glass" onclick="again()">再来一次</button>
+                <button class="glass" onclick="goHome()">返回首页</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="popup glass" id="popup">
+一只羊还在制作中，请等待1000000年ing....
+</div>
+
+<script>
+
+const characters=[
+    {img:"char1.png"},
+    {img:"char2.png"},
+    {img:"char3.png"},
+    {img:"char4.png"},
+    {img:"char5.png"},
+    {img:"char6.png"},
+    {img:"char7.png"},
+    {img:"char8.png"}
+];
+
+let particles=[];
+
+function openModal(){
+    document.getElementById("modal").style.display="block";
+}
+
+function clearParticles(){
+    particles.forEach(p=>p.remove());
+    particles=[];
+}
+
+function createParticles(){
+    const stage=document.getElementById("stage");
+
+    for(let i=0;i<40;i++){
+        let p=document.createElement("div");
+        p.className="particle";
+
+        p.style.top=Math.random()*100+"%";
+        p.style.left=Math.random()*100+"%";
+
+        stage.appendChild(p);
+        particles.push(p);
+
+        setTimeout(()=>{
+            p.style.top="50%";
+            p.style.left="50%";
+            p.style.transition="1s";
+        },50);
+    }
+}
+
+function draw(){
+    clearParticles();
+    document.getElementById("result").classList.remove("show");
+
+    createParticles();
+
+    setTimeout(()=>{
+        let r=characters[Math.floor(Math.random()*characters.length)];
+
+        let img=document.getElementById("resultImg");
+        img.src=r.img;
+
+        document.getElementById("result").classList.add("show");
+    },1200);
+}
+
+function again(){
+    draw();
+}
+
+function goHome(){
+    document.getElementById("modal").style.display="none";
+    clearParticles();
+    document.getElementById("result").classList.remove("show");
+}
+
+function showPopup(){
+    let p=document.getElementById("popup");
+    p.style.display="block";
+    setTimeout(()=>{p.style.display="none";},2000);
+}
+
+</script>
+
+</body>
+</html>
